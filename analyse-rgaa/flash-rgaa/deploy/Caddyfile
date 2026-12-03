@@ -1,0 +1,9 @@
+# Remplacer par le sous-domaine retenu. Caddy obtient le certificat TLS (Let's Encrypt) automatiquement.
+rgaa-api.mlcom-dev.net {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	reverse_proxy flash-rgaa:8080
+}

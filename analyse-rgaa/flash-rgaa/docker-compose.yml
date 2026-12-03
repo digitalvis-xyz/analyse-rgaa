@@ -1,0 +1,45 @@
+services:
+  flash-rgaa:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TRUST_PROXY: "1"
+      HOME: /tmp
+      # Chromium tourne sans son propre sandbox : l'isolation est assurée par le conteneur
+      # (utilisateur non root, capacités retirées, système de fichiers en lecture seule).
+      # Voir README > Sécurité pour activer le sandbox Chromium avec un profil seccomp.
+      CHROMIUM_NO_SANDBOX: "1"
+    volumes:
+      - flash-data:/app/data/runtime
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ipc: private
+    shm_size: "512m"
+    mem_limit: 2g
+    pids_limit: 512
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - flash-rgaa
+
+volumes:
+  flash-data:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,29 @@
+# Sites analysés par le test local (une adresse par ligne, # pour commenter).
+# Objectif : repérer les sites qui bloquent l'outil (anti-robot, lenteur, bandeau cookies)
+# avant le salon. Résultats à usage interne uniquement : ne jamais les afficher sur le stand.
+
+# Nos sites et références
+www.mlcom.fr
+mesh.inserm.fr
+www.parisantecampus.fr
+
+# Organismes de recherche
+www.inserm.fr
+www.cnrs.fr
+www.inria.fr
+www.inrae.fr
+www.cea.fr
+www.anr.fr
+www.renater.fr
+
+# Universités (dont Tours, ville des JRES)
+www.univ-tours.fr
+www.u-bordeaux.fr
+www.univ-grenoble-alpes.fr
+www.sorbonne-universite.fr
+www.universite-paris-saclay.fr
+www.u-pec.fr
+www.u-paris.fr
+www.unistra.fr
+www.univ-lille.fr
+www.univ-rennes.fr

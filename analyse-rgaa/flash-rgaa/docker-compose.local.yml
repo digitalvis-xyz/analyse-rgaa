@@ -1,0 +1,94 @@
+# Pile de TEST LOCAL, à lancer sur un poste avec Docker Desktop avant l'installation chez OVH.
+# Le service tourne avec les mêmes réglages de sécurité qu'en production (conteneur en lecture
+# seule, sans privilèges). Seul Caddy (HTTPS) est remplacé par un accès direct en http://localhost.
+#
+#   Lancer        : docker compose -f docker-compose.local.yml up -d --build
+#   Tester        : docker compose -f docker-compose.local.yml run --rm tester
+#   + WordPress   : docker compose -f docker-compose.local.yml --profile wordpress up -d
+#   Tout arrêter  : docker compose -f docker-compose.local.yml --profile wordpress down -v
+#
+# Adresses (accessibles depuis ce poste uniquement) :
+#   http://localhost:8080   l'outil          http://localhost:8025   boîte mail de test
+#   http://localhost:8082   WordPress de test (profil « wordpress »)
+name: flash-rgaa-local
+
+services:
+  flash-rgaa:
+    build: .
+    image: flash-rgaa:local
+    env_file: .env.local
+    environment:
+      HOME: /tmp
+      CHROMIUM_NO_SANDBOX: "1"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - flash-data:/app/data/runtime
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ipc: private
+    shm_size: "512m"
+    mem_limit: 2g
+    pids_limit: 512
+    depends_on:
+      - mailpit
+
+  # Boîte mail de test : capte tous les e-mails envoyés par l'outil, sans rien envoyer à l'extérieur.
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:8025:8025"
+
+  # Script de vérification automatique (profil « test », lancé par « run --rm tester »).
+  tester:
+    image: flash-rgaa:local
+    profiles: ["test"]
+    user: root
+    env_file: .env.local
+    environment:
+      API_URL: http://flash-rgaa:8080
+      MAILPIT_URL: http://mailpit:8025
+    volumes:
+      - ./test:/app/test:ro
+      - ./test-results:/out
+    command: ["node", "test/run-tests.js"]
+    depends_on:
+      flash-rgaa:
+        condition: service_healthy
+
+  # WordPress de test pour vérifier le plugin (profil « wordpress »).
+  wordpress:
+    image: wordpress:6
+    profiles: ["wordpress"]
+    environment:
+      WORDPRESS_DB_HOST: wp-db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp-test-local
+      WORDPRESS_DB_NAME: wp
+      WORDPRESS_CONFIG_EXTRA: "define( 'FLASH_RGAA_API', 'http://localhost:8080' );"
+    volumes:
+      - ./wordpress/flash-rgaa:/var/www/html/wp-content/plugins/flash-rgaa:ro
+    ports:
+      - "127.0.0.1:8082:80"
+    depends_on:
+      - wp-db
+
+  wp-db:
+    image: mariadb:11
+    profiles: ["wordpress"]
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp-test-local
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - wp-db:/var/lib/mysql
+
+volumes:
+  flash-data:
+  wp-db:

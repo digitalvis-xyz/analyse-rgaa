@@ -1,0 +1,59 @@
+/* Rapport détaillé Flash RGAA — mêmes jetons que le widget (Figma « WEBSITE 2026 », page COMPONENTS). */
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/barlow-condensed-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/barlow-condensed-latin-800-normal.woff2") format("woff2"); }
+:root {
+  --p-50: #f5f6fa; --p-100: #eaeef5; --p-300: #a6b7dd; --p-500: #2563eb; --p-700: #07369c; --p-900: #031641;
+  --s-50: #faf5f7; --s-600: #b8165e; --s-700: #8a1147;
+  --g-200: #dadbdd; --g-300: #bec1c5; --g-600: #646e7e; --g-700: #4b535f; --g-800: #32373f; --g-900: #1f2227;
+  --white: #fafafa; --warn: #8a5a00; --warn-bg: #fff4db;
+  --font: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); font-size: 1.125rem; color: var(--g-900); line-height: 1.45; background: var(--p-50); }
+:focus-visible { outline: 3px solid var(--p-500); outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; } .skip:focus { left: 1rem; top: 1rem; background: var(--white); color: var(--p-700); padding: .5rem 1rem; font-weight: 700; }
+.top { display: flex; align-items: center; gap: 16px; background: var(--p-900); color: var(--white); padding: 14px clamp(1rem, 4vw, 3rem); }
+.logo { display: block; width: 112px; height: auto; }
+.brand { margin: 0; padding-left: 16px; border-left: 1.5px solid rgba(250, 250, 250, .4); font-weight: 700; font-size: .875rem; letter-spacing: .12em; text-transform: uppercase; }
+main { max-width: 980px; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 3rem) 3rem; }
+h1 { font-weight: 800; font-size: clamp(2.25rem, 5vw, 3rem); line-height: 1.02; margin: 0 0 .5rem; }
+h2 { font-weight: 800; font-size: 1.75rem; line-height: 1.1; margin: 2.5rem 0 1rem; padding-bottom: .5rem; border-bottom: 2px dotted var(--p-300); }
+h3 { font-weight: 700; font-size: 1.375rem; color: var(--p-700); margin: 0 0 .25rem; }
+.lead { word-break: break-all; }
+.muted { color: var(--g-600); }
+.kpis { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+.kpi { padding: 16px 18px; border: 1.5px solid var(--g-300); border-radius: 4px; background: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 1rem; color: var(--g-800); }
+.kpi .n { display: block; font-size: 2.5rem; font-weight: 800; line-height: 1; color: var(--p-700); letter-spacing: 0; }
+.kpi-ko { background: var(--s-50); border-color: var(--s-600); } .kpi-ko .n { color: var(--s-600); }
+.kpi-warn { background: var(--warn-bg); border-color: #c98a00; } .kpi-warn .n { color: var(--warn); }
+.kpi-muted .n { color: var(--g-600); }
+.note { border-left: 4px solid var(--p-700); background: #fff; padding: .75rem 1rem; color: var(--g-700); }
+.shot { margin: 0; border: 1.5px solid var(--g-300); border-radius: 4px; overflow: hidden; background: #fff; }
+.shot img { display: block; width: 100%; height: auto; }
+.crit { border: 1.5px solid var(--g-300); border-radius: 4px; padding: 1rem 1.25rem; margin: 1rem 0; background: #fff; }
+.crit-anomalie { border: 2px solid var(--s-700); box-shadow: 4px 4px 0 var(--s-700); }
+.crit-a-verifier { border: 2px solid var(--warn); box-shadow: 4px 4px 0 var(--warn); }
+.crit-title { margin: 0 0 .5rem; color: var(--g-700); }
+.advice { background: var(--p-100); padding: .5rem .75rem; border-radius: 4px; }
+.rule { margin-top: .75rem; }
+.rule-h { margin: 0 0 .25rem; font-weight: 700; }
+.pill { display: inline-block; padding: 1px 8px; border: 1.5px solid; border-radius: 2px; font-size: .8125rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.pill-ko { color: var(--s-700); background: var(--s-50); } .pill-warn { color: var(--warn); background: var(--warn-bg); }
+.nodes { margin: 0; padding-left: 1.1rem; }
+.nodes li { margin: .5rem 0; }
+.sel { font-size: .875rem; color: var(--p-700); word-break: break-all; }
+pre { margin: .25rem 0 0; background: var(--p-900); color: #e6eaf2; padding: .6rem .8rem; border-radius: 4px; overflow-x: auto; font-size: .82rem; white-space: pre-wrap; word-break: break-all; }
+code, pre { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.manual { border: 1.5px solid var(--g-300); border-radius: 4px; background: #fff; padding: 0 1.25rem; }
+.manual[open] { border: 2px solid var(--p-700); box-shadow: 4px 4px 0 var(--p-700); padding-bottom: 1rem; }
+.manual summary { min-height: 52px; display: flex; align-items: center; cursor: pointer; font-weight: 700; font-size: 1rem; letter-spacing: .06em; text-transform: uppercase; color: var(--p-700); }
+.manual h3 { margin-top: 1rem; font-size: 1rem; letter-spacing: .06em; text-transform: uppercase; color: var(--g-800); }
+.manual-list { list-style: none; padding: 0; margin: 0; }
+.manual-list li { margin: .375rem 0; }
+.id { display: inline-block; min-width: 3.25rem; padding: 1px 8px; margin-right: 8px; border: 1.5px solid var(--g-300); border-radius: 2px; text-align: center; font-weight: 700; font-size: .9375rem; }
+.sign { font-weight: 700; color: var(--p-700); }
+a { color: var(--p-700); text-underline-offset: 3px; }
+.foot { border-top: 1.5px solid var(--g-300); padding: 1.25rem clamp(1rem, 4vw, 3rem); font-size: 1rem; color: var(--g-600); }
+.foot p { max-width: 980px; margin: 0 auto; }
+@media print { .skip { display: none; } .top { background: none; color: var(--g-900); } .manual { display: block; } }
